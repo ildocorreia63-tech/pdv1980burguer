@@ -32,7 +32,7 @@ export default function Team() {
     setLoading(true);
     const { data: accounts, error } = await supabase.from("operator_profiles" as any).select("user_id, login_email");
     if (error) { toast.error("Não foi possível carregar os operadores"); setLoading(false); return; }
-    const rows = (accounts ?? []) as { user_id: string; login_email: string }[];
+    const rows = (accounts ?? []) as unknown as { user_id: string; login_email: string }[];
     if (!rows.length) { setOperators([]); setShifts([]); setLoading(false); return; }
     const ids = rows.map((row) => row.user_id);
     const [{ data: profiles }, { data: shiftRows, error: shiftError }] = await Promise.all([
@@ -42,7 +42,7 @@ export default function Team() {
     if (shiftError) toast.error("Não foi possível carregar a escala");
     const names = new Map((profiles ?? []).map((profile) => [profile.user_id, profile.display_name || "Operador"]));
     setOperators(rows.map((row) => ({ ...row, display_name: names.get(row.user_id) || "Operador" })));
-    setShifts((shiftRows ?? []) as Shift[]);
+    setShifts((shiftRows ?? []) as unknown as Shift[]);
     setOperatorId((current) => rows.some((row) => row.user_id === current) ? current : rows[0]?.user_id ?? "");
     setLoading(false);
   };
