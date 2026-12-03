@@ -24,6 +24,7 @@ export type Database = {
           reason: string | null
           type: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           cash_register_id: string
@@ -69,6 +70,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           closed_at?: string | null
           closed_by?: string | null
@@ -110,6 +112,7 @@ export type Database = {
           name: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -141,6 +144,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address_complement?: string | null
           address_number?: string | null
@@ -184,6 +188,7 @@ export type Database = {
           name: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -214,6 +219,7 @@ export type Database = {
           notes: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category?: string | null
@@ -251,6 +257,7 @@ export type Database = {
           type: Database["public"]["Enums"]["ingredient_movement_type"]
           unit_cost: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -289,6 +296,7 @@ export type Database = {
           unit: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           cost_per_unit?: number
@@ -324,6 +332,7 @@ export type Database = {
           subtotal: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -397,6 +406,7 @@ export type Database = {
           total: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           accepted_by?: string | null
@@ -497,6 +507,7 @@ export type Database = {
           sale_id: string | null
           status: Database["public"]["Enums"]["payment_status"]
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -547,6 +558,7 @@ export type Database = {
           quantity: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -577,6 +589,7 @@ export type Database = {
           price: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category_id?: string | null
@@ -617,6 +630,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -644,6 +658,7 @@ export type Database = {
           subtotal: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -696,6 +711,7 @@ export type Database = {
           total: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           credit_amount?: number
@@ -738,9 +754,9 @@ export type Database = {
         Row: {
           banner_enabled: boolean
           banner_url: string | null
-          business_hours: Json
+          business_hours: NonNullable<Json>
           created_at: string
-          delivery_km_tiers: Json
+          delivery_km_tiers: NonNullable<Json>
           delivery_mode: string
           id: string
           logo_url: string | null
@@ -762,12 +778,13 @@ export type Database = {
           welcome_message: string | null
           whatsapp_number: string | null
         }
+        ComputedFields: never
         Insert: {
           banner_enabled?: boolean
           banner_url?: string | null
-          business_hours?: Json
+          business_hours?: NonNullable<Json>
           created_at?: string
-          delivery_km_tiers?: Json
+          delivery_km_tiers?: NonNullable<Json>
           delivery_mode?: string
           id?: string
           logo_url?: string | null
@@ -792,9 +809,9 @@ export type Database = {
         Update: {
           banner_enabled?: boolean
           banner_url?: string | null
-          business_hours?: Json
+          business_hours?: NonNullable<Json>
           created_at?: string
-          delivery_km_tiers?: Json
+          delivery_km_tiers?: NonNullable<Json>
           delivery_mode?: string
           id?: string
           logo_url?: string | null
@@ -825,6 +842,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -864,6 +882,7 @@ export type Database = {
           welcome_message: string | null
           whatsapp_number: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
@@ -875,7 +894,7 @@ export type Database = {
       get_online_order: { Args: { _id: string }; Returns: Json }
       get_online_order_status: { Args: { _id: string }; Returns: Json }
       get_public_store_settings: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           banner_enabled: boolean
           banner_url: string
